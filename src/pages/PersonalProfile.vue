@@ -10,7 +10,7 @@
       <div class="dashboard-grid">
         <section class="panel wide"><h2>月度碳足迹</h2><TrendLine :labels="monthLabels" :values="monthValues" /></section>
         <section class="panel"><h2>碳足迹分类</h2><CarbonGauge :value="realtimeAmount" :target="targetProgress" /></section>
-        <section class="panel"><h2>减排建议</h2><ul class="suggestions"><li>优先选择轨道交通与步行通勤。</li><li>将高峰用电设备迁移到低碳时段。</li><li>每周设置一次低碳饮食日。</li></ul></section>
+        <section class="panel"><h2>减排建议</h2><ul class="suggestions"><li v-for="(suggestion, index) in reductionSuggestions" :key="index">{{ suggestion }}</li></ul></section>
         <section class="panel wide"><h2>成就徽章墙</h2><div class="badges"><span>低碳通勤</span><span>回收达人</span><span>节水先锋</span><span>公益伙伴</span><span>绿电家庭</span></div></section>
       </div>
     </section>
@@ -27,7 +27,7 @@ import ScreenAdapter from '@/components/common/ScreenAdapter.vue';
 import { useCarbonData } from '@/hooks/useCarbonData';
 import { useRecyclingData } from '@/hooks/useRecyclingData';
 
-const { monthlySummary, realtimeAmount, targetProgress } = useCarbonData();
+const { monthlySummary, realtimeAmount, targetProgress, reductionSuggestions } = useCarbonData();
 const { totalPoints } = useRecyclingData();
 const monthLabels = computed(() => monthlySummary.value.map((item) => item.month));
 const monthValues = computed(() => monthlySummary.value.map((item) => item.amount));
